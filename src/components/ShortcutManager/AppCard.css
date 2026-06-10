@@ -1,0 +1,108 @@
+/* AppCard.css - 应用卡片样式 */
+
+.app-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 72px;
+  padding: 10px 6px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.app-card:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.app-card:active {
+  transform: scale(0.95);
+}
+
+/* 应用图标 */
+.app-icon {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+  overflow: hidden;
+}
+
+.app-icon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.app-icon-placeholder {
+  font-size: 18px;
+  font-weight: 600;
+  color: #4f46e5;
+}
+
+/* 应用名称 */
+.app-name {
+  font-size: 11px;
+  color: #475569;
+  text-align: center;
+  line-height: 1.2;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 删除按钮 */
+.delete-btn {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #ef4444;
+  color: white;
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 150ms ease;
+}
+
+.app-card:hover .delete-btn {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.delete-btn:hover {
+  background: #dc2626;
+  transform: scale(1.1) !important;
+}
+
+/* 深色模式支持 */
+@media (prefers-color-scheme: dark) {
+  .app-card:hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
+  
+  .app-icon {
+    background: linear-gradient(135deg, #312e81 0%, #3730a3 100%);
+  }
+  
+  .app-icon-placeholder {
+    color: #a5b4fc;
+  }
+  
+  .app-name {
+    color: #cbd5e1;
+  }
+}

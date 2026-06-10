@@ -1,0 +1,173 @@
+/* PopupPanel.css - 弹出面板样式 */
+
+.popup-panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 16px;
+  box-shadow: 
+    0 16px 48px rgba(0, 0, 0, 0.12),
+    0 4px 12px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.96) translateY(10px);
+  transition: opacity 180ms ease, transform 220ms cubic-bezier(0.18, 0.88, 0.32, 1.18);
+  z-index: 999;
+  box-sizing: border-box;
+}
+
+/* 根据吸附方向设置展开动画原点 */
+.popup-panel--snap-right {
+  transform-origin: top right;
+}
+
+.popup-panel--snap-left {
+  transform-origin: top left;
+}
+
+.popup-panel--snap-bottom {
+  transform-origin: bottom left;
+}
+
+.popup-panel--snap-top {
+  transform-origin: top left;
+}
+
+/* 可见状态 */
+.popup-panel--visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1) translateY(0);
+}
+
+/* 头部 */
+.popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  background: rgba(255, 255, 255, 0.5);
+  flex-shrink: 0;
+}
+
+.popup-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1e293b;
+  -webkit-app-region: drag;
+}
+
+.header-actions {
+  display: flex;
+  gap: 4px;
+  -webkit-app-region: no-drag;
+  pointer-events: auto;
+}
+
+/* 图标按钮 */
+.icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.icon-btn:hover {
+  background: rgba(0, 0, 0, 0.06);
+  color: #1e293b;
+}
+
+.icon-btn:active {
+  transform: scale(0.92);
+}
+
+.icon-btn--disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.icon-btn--disabled:hover {
+  background: transparent;
+  color: #64748b;
+  transform: none;
+}
+
+/* 内容区域 */
+.popup-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 12px;
+  min-height: 0;
+  pointer-events: auto;
+  -webkit-app-region: no-drag;
+}
+
+/* 自定义滚动条 */
+.popup-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.popup-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.popup-content::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 3px;
+}
+
+.popup-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* 深色模式支持 */
+@media (prefers-color-scheme: dark) {
+  .popup-panel {
+    background: rgba(30, 41, 59, 0.95);
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+  
+  .popup-header {
+    border-bottom-color: rgba(255, 255, 255, 0.06);
+    background: rgba(30, 41, 59, 0.5);
+  }
+  
+  .popup-title {
+    color: #f1f5f9;
+  }
+  
+  .icon-btn {
+    color: #94a3b8;
+  }
+  
+  .icon-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #f1f5f9;
+  }
+  
+  .popup-content::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+  }
+}
